@@ -35,6 +35,33 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
+      - name: Generate CDK bootstrap template
+        env:
+          AWS_DEFAULT_ACCOUNT: ${{ secrets.AWS_DEFAULT_ACCOUNT }}
+          AWS_REGION: us-east-1
+        run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
+
+      - name: Patch bootstrap-template.yml for ECR encryption and scan on push
+        run: |
+          python3 <<EOF
+          import yaml
+
+          with open('bootstrap-template.yml', 'r') as f:
+              data = yaml.safe_load(f)
+
+          repo = data.get('Resources', {}).get('ContainerAssetsRepository', {})
+          props = repo.get('Properties', {})
+
+          props['EncryptionConfiguration'] = {'EncryptionType': 'KMS'}
+          props['ImageScanningConfiguration'] = {'ScanOnPush': True}
+
+          with open('bootstrap-template.yml', 'w') as f:
+              yaml.dump(data, f, default_flow_style=False, sort_keys=False)
+          EOF
+
+      - name: Patch bootstrap-template.yml for ECR encryption and scan on push
+        run: cat bootstrap-template.yml
+
       - name: Bootstrap CDK stack
         env:
           AWS_DEFAULT_ACCOUNT: ${{ secrets.AWS_DEFAULT_ACCOUNT }}
