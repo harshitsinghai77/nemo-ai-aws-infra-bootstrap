@@ -41,6 +41,9 @@ jobs:
           AWS_REGION: us-east-1
         run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
 
+      - name: Generate CDK bootstrap template
+        run: pip install yaml
+
       - name: Patch bootstrap-template.yml for ECR encryption and scan on push
         run: |
           python3 <<EOF
