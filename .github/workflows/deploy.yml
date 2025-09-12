@@ -41,10 +41,10 @@ jobs:
           AWS_REGION: us-east-1
         run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
 
-      - name: Generate CDK bootstrap template
+      - name: Install python packages
         run: pip install -r requirements-dev.txt
 
-      - name: Patch bootstrap-template.yml for ECR encryption and scan on push
+      - name: Patch bootstrap-template.yml for ECR
         run: |
           python3 <<EOF
           import yaml
