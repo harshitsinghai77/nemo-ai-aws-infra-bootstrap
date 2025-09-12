@@ -42,7 +42,7 @@ jobs:
         run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
 
       - name: Generate CDK bootstrap template
-        run: pip install PyYAML
+        run: pip install -r requirements-dev.txt
 
       - name: Patch bootstrap-template.yml for ECR encryption and scan on push
         run: |
@@ -61,10 +61,7 @@ jobs:
           with open('bootstrap-template.yml', 'w') as f:
               yaml.dump(data, f, default_flow_style=False, sort_keys=False)
           EOF
-
-      - name: Patch bootstrap-template.yml for ECR encryption and scan on push
-        run: cat bootstrap-template.yml
-
+          
       - name: Bootstrap CDK stack
         env:
           AWS_DEFAULT_ACCOUNT: ${{ secrets.AWS_DEFAULT_ACCOUNT }}
