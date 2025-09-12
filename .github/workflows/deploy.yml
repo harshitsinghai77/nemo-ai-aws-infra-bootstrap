@@ -42,7 +42,7 @@ jobs:
         run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
 
       - name: Generate CDK bootstrap template
-        run: pip install yaml
+        run: pip install PyYAML
 
       - name: Patch bootstrap-template.yml for ECR encryption and scan on push
         run: |
