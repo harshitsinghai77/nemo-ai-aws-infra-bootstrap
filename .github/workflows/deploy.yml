@@ -35,12 +35,6 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
 
-      - name: Generate CDK bootstrap template
-        env:
-          AWS_DEFAULT_ACCOUNT: ${{ secrets.AWS_DEFAULT_ACCOUNT }}
-          AWS_REGION: us-east-1
-        run: cdk bootstrap aws://$AWS_DEFAULT_ACCOUNT/${AWS_REGION} --show-template > bootstrap-template.yml
-
       - name: Bootstrap CDK stack
         env:
           AWS_DEFAULT_ACCOUNT: ${{ secrets.AWS_DEFAULT_ACCOUNT }}
